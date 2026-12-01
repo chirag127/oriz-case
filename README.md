@@ -56,7 +56,7 @@ PWA-installable · shared `@chirag127/oz-*` packages for chrome, tokens, files, 
 ## Develop
 
 ```sh
-npm install --legacy-peer-deps
+npm ci
 npm run dev      # local
 npm test         # vitest — pure transform logic
 npm run build    # static dist/
