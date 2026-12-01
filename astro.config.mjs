@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import AstroPWA from '@vite-pwa/astro'
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://case.oriz.in',
@@ -13,7 +13,10 @@ export default defineConfig({
     AstroPWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'icons/*.png', 'icons/*.svg', '.well-known/assetlinks.json'],
+      // generateSW globPatterns already includes the manifest and icons.
+      includeManifest: false,
+      includeManifestIcons: false,
+      includeAssets: ['.well-known/assetlinks.json'],
       manifest: {
         name: 'oriz Case',
         short_name: 'Case',
@@ -41,7 +44,7 @@ export default defineConfig({
           { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Case — mobile' },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/',
         runtimeCaching: [
