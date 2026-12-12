@@ -1,4 +1,5 @@
-import { useState, useCallback } from 'react'
+import { Alert, AlertDescription, Badge, Button, Card, CardContent, CardHeader, Input, Tabs, TabsList, TabsTrigger } from '@chirag127/oriz-shell'
+import { useCallback, useState } from 'react'
 
 type Tab = 'name' | 'slug'
 
@@ -40,85 +41,85 @@ export function AiPanel() {
   }, [desc, style, tab])
 
   return (
-    <section id="ai" className="ai scroll-mt-4" aria-label="AI naming assistant">
-      <div className="ai__head">
-        <span className="ai__kicker">optional AI</span>
-        <div className="cx-seg" role="tablist" aria-label="AI mode">
-          <button
-            role="tab"
-            aria-selected={tab === 'name'}
-            className={tab === 'name' ? 'is-on' : ''}
-            onClick={() => setTab('name')}
-          >
-            name a variable
-          </button>
-          <button
-            role="tab"
-            aria-selected={tab === 'slug'}
-            className={tab === 'slug' ? 'is-on' : ''}
-            onClick={() => setTab('slug')}
-          >
-            prose → slug
-          </button>
+    <Card id="ai" className="scroll-mt-4" aria-label="AI naming assistant">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+        <Badge variant="secondary">optional AI</Badge>
+        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
+          <TabsList aria-label="AI mode">
+            <TabsTrigger value="name">name a variable</TabsTrigger>
+            <TabsTrigger value="slug">prose to slug</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap items-center gap-2">
+          <Input
+            className="min-w-64 flex-1"
+            aria-label={tab === 'name' ? 'Describe the variable' : 'Text to slugify'}
+            value={desc}
+            placeholder={
+              tab === 'name'
+                ? 'describe what it holds, e.g. "list of overdue invoices for a user"'
+                : 'paste a title/sentence to slugify'
+            }
+            onChange={(e) => setDesc(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && run()}
+          />
+          {tab === 'name' && (
+            <div className="inline-flex gap-1" role="group" aria-label="Identifier style">
+              <Button
+                type="button"
+                size="sm"
+                variant={style === 'camel' ? 'default' : 'outline'}
+                aria-pressed={style === 'camel'}
+                onClick={() => setStyle('camel')}
+              >
+                camel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={style === 'snake' ? 'default' : 'outline'}
+                aria-pressed={style === 'snake'}
+                onClick={() => setStyle('snake')}
+              >
+                snake
+              </Button>
+            </div>
+          )}
+          <Button type="button" onClick={run} disabled={busy || !desc.trim()}>
+            {busy ? 'thinking…' : 'suggest'}
+          </Button>
         </div>
-      </div>
 
-      <div className="ai__row">
-        <input
-          className="ai__in"
-          value={desc}
-          placeholder={
-            tab === 'name'
-              ? 'describe what it holds, e.g. "list of overdue invoices for a user"'
-              : 'paste a title/sentence to slugify'
-          }
-          onChange={(e) => setDesc(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && run()}
-        />
-        {tab === 'name' && (
-          <div className="cx-seg" role="group" aria-label="Identifier style">
-            <button
-              className={style === 'camel' ? 'is-on' : ''}
-              aria-pressed={style === 'camel'}
-              onClick={() => setStyle('camel')}
-            >
-              camel
-            </button>
-            <button
-              className={style === 'snake' ? 'is-on' : ''}
-              aria-pressed={style === 'snake'}
-              onClick={() => setStyle('snake')}
-            >
-              snake
-            </button>
+        {err && (
+          <Alert variant="destructive" role="status">
+            <AlertDescription>{err}</AlertDescription>
+          </Alert>
+        )}
+
+        {names.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {names.map((n) => (
+              <li key={n}>
+                <Button type="button" variant="outline" size="sm" onClick={() => copy(n)}>
+                  <code>{n}</code>
+                  <span className="text-xs text-muted-foreground">{copied === n ? 'copied' : 'copy'}</span>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {slug && (
+          <div>
+            <Button type="button" variant="outline" size="sm" onClick={() => copy(slug)}>
+              <code>{slug}</code>
+              <span className="text-xs text-muted-foreground">{copied === slug ? 'copied' : 'copy'}</span>
+            </Button>
           </div>
         )}
-        <button className="ai__go" onClick={run} disabled={busy || !desc.trim()}>
-          {busy ? 'thinking…' : 'suggest'}
-        </button>
-      </div>
-
-      {err && <p className="ai__err" role="status">{err}</p>}
-
-      {names.length > 0 && (
-        <ul className="ai__chips">
-          {names.map((n) => (
-            <li key={n}>
-              <button className="ai__chip" onClick={() => copy(n)}>
-                <code>{n}</code>
-                <span>{copied === n ? 'copied' : 'copy'}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {slug && (
-        <button className="ai__slug" onClick={() => copy(slug)}>
-          <code>{slug}</code>
-          <span>{copied === slug ? 'copied' : 'copy'}</span>
-        </button>
-      )}
-    </section>
+      </CardContent>
+    </Card>
   )
 }

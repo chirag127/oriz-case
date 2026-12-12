@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import CaseSidebar from '../components/CaseSidebar.astro'
+import CaseSidebar from '../components/CaseSidebar.tsx'
 import Converter from '../components/Converter.tsx'
 
 const site = 'https://case.oriz.in'
@@ -22,7 +22,7 @@ const jsonLd = [
 ---
 <BaseLayout title={title} description={desc} jsonLd={jsonLd}>
   <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
-    <CaseSidebar />
+    <CaseSidebar client:load />
     <article class="min-w-0 flex-1">
       <div class="space-y-2">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Case and format converter</h1>
