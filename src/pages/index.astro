@@ -1,57 +1,39 @@
 ---
-import OzToolShell from '@chirag127/oz-chrome/components/OzToolShell.astro'
-import SpecimenHero from '../components/SpecimenHero.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import CaseSidebar from '../components/CaseSidebar.astro'
 import Converter from '../components/Converter.tsx'
-import '../styles/theme.css'
 
 const site = 'https://case.oriz.in'
-const title = 'oriz-case — Free case converter: camelCase, snake_case, kebab-case · no signup'
+const title = 'Oriz Case: free case converter for camelCase, snake_case, kebab-case and more'
 const desc =
-  'Free online case converter — turn text into camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title & Sentence. 100% in-browser, no upload, no signup.'
-const ogImage = `${site}/favicon.svg`
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'oriz-case',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Web',
-  url: `${site}/`,
-  description: desc,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-}
+  'Free online case converter: turn text into camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title and Sentence case. 100% in-browser, no upload, no signup.'
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'oriz-case',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: `${site}/`,
+    description: desc,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+]
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={desc} />
-    <link rel="canonical" href={`${site}/`} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={desc} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={`${site}/`} />
-    <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={desc} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#0b0b0c" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <script src="/registerSW.js" is:inline></script>
-  </head>
-  <body>
-    <OzToolShell site="case" title="Case &amp; format converter" wordmarkHref="https://oriz.in">
-      <a slot="nav" href="https://github.com/chirag127/oriz-case" rel="noopener">source</a>
-      <SpecimenHero />
+<BaseLayout title={title} description={desc} jsonLd={jsonLd}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <CaseSidebar />
+    <article class="min-w-0 flex-1">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Case and format converter</h1>
+        <p class="text-lg text-muted-foreground">One box in, every case out: camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title, Sentence and more. It runs in your browser and sends no data anywhere.</p>
+      </div>
       <Converter client:load />
-      <a slot="footer" href="https://github.com/chirag127/oriz-case" rel="noopener">GitHub</a>
-      <span slot="footer">100% client-side · no upload · no signup</span>
-    </OzToolShell>
-  </body>
-</html>
+      <section id="about" class="mt-10 scroll-mt-4 space-y-3 oriz-reading">
+        <h2 class="text-2xl font-semibold">About this converter</h2>
+        <p>Paste or type text, or drop a text file. Each format card shows the result. Use per line mode to convert every line on its own, or whole block mode to treat the text as one item.</p>
+        <p>The tokenizer splits camelCase, PascalCase, snake_case, kebab-case, acronyms and digit boundaries, so any identifier style converts to any other. The optional AI helper suggests variable names and URL slugs, and the converter works without it.</p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

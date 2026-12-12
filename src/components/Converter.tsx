@@ -26,8 +26,7 @@ export default function Converter() {
   }, [])
 
   const loadFile = useCallback(async (file: File) => {
-    const { readAsText } = await import('@chirag127/oz-file')
-    setInput(await readAsText(file))
+    setInput(await file.text())
   }, [])
 
   const onDrop = useCallback(
@@ -41,7 +40,7 @@ export default function Converter() {
   )
 
   return (
-    <div className="cx">
+    <div className="cx" id="converter">
       <section
         className={`cx-input${dragging ? ' is-drag' : ''}`}
         onDragOver={(e) => {
@@ -113,7 +112,7 @@ export default function Converter() {
         {CASES.map((c) => {
           const value = input ? transform(c.fn) : ''
           return (
-            <article key={c.id} className="cx-card">
+            <article key={c.id} id={`case-${c.id}`} className="cx-card">
               <header className="cx-card__head">
                 <span className="cx-card__glyph" aria-hidden="true">
                   {c.glyph}

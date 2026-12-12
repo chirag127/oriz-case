@@ -1,0 +1,34 @@
+---
+import '../styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import { CASES } from '../lib/cases'
+
+interface Props {
+  title: string
+  description: string
+  jsonLd?: Record<string, unknown>[]
+}
+const { title, description, jsonLd = [] } = Astro.props
+const site = 'https://case.oriz.in'
+const tools = CASES.map((c) => ({ label: c.label, href: `/#case-${c.id}` }))
+const nav = [
+  { label: 'Converter', href: '/#converter' },
+  { label: 'AI naming', href: '/#ai' },
+  { label: 'Source', href: 'https://github.com/chirag127/oriz-case' },
+]
+---
+<Base title={title} description={description} siteName="Oriz Case" siteUrl={site} jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={`${site}/favicon.svg`} />
+    <script src="/registerSW.js" is:inline></script>
+  </Fragment>
+  <Header slot="header" name="Oriz Case" homeHref="/" badge="CASE" section="Case" nav={nav} tools={tools} />
+  <slot />
+  <Footer slot="footer" name="Oriz Case" blurb="Free case and format converter. 100% in your browser, no upload, no signup." sectionTitle="Case" links={nav} toolsTitle="Formats" tools={tools.slice(0, 8)} credit="Runs offline once loaded." />
+</Base>

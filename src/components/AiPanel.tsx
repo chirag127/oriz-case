@@ -40,7 +40,7 @@ export function AiPanel() {
   }, [desc, style, tab])
 
   return (
-    <section className="ai" aria-label="AI naming assistant">
+    <section id="ai" className="ai scroll-mt-4" aria-label="AI naming assistant">
       <div className="ai__head">
         <span className="ai__kicker">optional AI</span>
         <div className="cx-seg" role="tablist" aria-label="AI mode">
